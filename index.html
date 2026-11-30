@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul Interaktif IPAS 6 – Sistem Pencernaan</title>
+<style>
+:root{--ink:#23304a;--muted:#5d6b85;--bg:#f4f7ff;--card:#fff;--pri:#5b4bd6;--teal:#0f8a7e;--coral:#d9534f;--sun:#ffcc4d;--ok:#18794e;--no:#b4302c;--line:#dde4f3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Trebuchet MS",Nunito,Verdana,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;overflow-wrap:break-word}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(110deg,#4636b8,#6f55dc 55%,#0f8a7e);color:#fff;box-shadow:0 3px 12px #2d247033}
+.bar{max-width:1040px;margin:auto;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.brand{font-weight:700;line-height:1.25}.brand small{display:block;font-weight:400;opacity:.9;font-size:12px}
+nav{max-width:1040px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px}
+nav button{white-space:nowrap;background:#ffffff26;color:#fff;border:0;border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+nav button[aria-current=page]{background:var(--sun);color:#3a2b00;font-weight:700}
+.prog{height:7px;background:#ffffff40}.prog i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+main{max-width:1040px;margin:auto;padding:18px 16px 40px}
+.view{display:none}.view.on{display:block}
+h1{font-size:clamp(24px,5vw,38px);line-height:1.2;margin:.2em 0}h2{font-size:clamp(21px,4vw,27px);color:var(--pri);line-height:1.3}h3{margin:.2em 0 .5em;line-height:1.35}
+.card{background:var(--card);border-radius:18px;padding:18px;margin:14px 0;border:1px solid var(--line);box-shadow:0 5px 18px #34408c12}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.grid>.card{margin:0}
+.tile{border-top:7px solid var(--c,var(--pri))}
+.ico{font-size:34px;line-height:1.2}
+.btn{font:inherit;font-weight:700;border:2px solid var(--pri);background:var(--pri);color:#fff;border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px}
+.btn.alt{background:#fff;color:var(--pri)}.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f29f05;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.hero{background:linear-gradient(135deg,#fff3cc,#e6fbf6 55%,#ece8ff);display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:center}
+.pill{display:inline-block;background:#ece9ff;color:#3d2fae;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700;margin:2px}
+.tip{background:#fff7dc;border-left:6px solid var(--sun);border-radius:10px;padding:11px 15px;margin:14px 0}
+.note{background:#e8f1ff;border-left:6px solid #3b78d8;border-radius:10px;padding:11px 15px;margin:14px 0}
+.sum{background:#e5f8f1;border:2px dashed var(--teal);border-radius:14px;padding:12px 16px;margin:14px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#ece9ff}
+svg{max-width:100%;height:auto}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0;list-style:none}
+.flow li{background:#fff;border:2px solid var(--pri);border-radius:12px;padding:6px 12px;font-weight:700;font-size:14px}
+.flow li:not(:last-child)::after{content:" ➜";color:var(--coral)}
+.anat{display:grid;grid-template-columns:minmax(0,330px) 1fr;gap:18px;align-items:start}
+.anat figure{margin:0;position:sticky;top:130px}figcaption{font-size:13px;color:var(--muted);text-align:center}
+.organ{cursor:pointer;scroll-margin-top:140px}.organ.sel{border:3px solid var(--coral);background:#fff6f4}
+.organ h3 button{all:unset;cursor:pointer}
+.organ h3 button:focus-visible{outline:3px solid #f29f05}
+.org{cursor:pointer;transition:filter .2s}.org.sel{filter:drop-shadow(0 0 5px #ffb000) brightness(1.08);stroke:#111;stroke-width:3}
+.num circle{fill:#23304a}.num text{fill:#fff;font:bold 12px sans-serif;text-anchor:middle}.num{pointer-events:none}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;cursor:pointer;background:#fff}
+.opt:has(input:checked){border-color:var(--pri);background:#f1efff}
+.opt input{margin-top:6px;transform:scale(1.2)}
+input[type=text],select{font:inherit;width:100%;max-width:420px;border:2px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:8px 0}
+.fb{border-radius:12px;padding:12px 15px;margin:12px 0}.fb.ok{background:#e2f6eb;border:2px solid var(--ok)}.fb.no{background:#fdecea;border:2px solid var(--no)}
+.lv{font-size:12px;border-radius:99px;padding:2px 10px;font-weight:700}.lv.Mudah{background:#d9f5e5;color:#11603c}.lv.Sedang{background:#fff0c2;color:#755300}.lv.Sulit{background:#ffdeda;color:#8f221e}
+.score{font-size:64px;font-weight:700;color:var(--pri);line-height:1.1}
+.warn{color:var(--no);font-weight:700}
+.wm{text-align:center;color:var(--muted);font-size:13px;padding:14px 16px 28px}
+.stamp{display:none;position:fixed;right:8px;bottom:6px;z-index:4;font-size:11px;background:#ffffffdd;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 8px;pointer-events:none;max-width:70vw}
+.printonly{display:none}
+@media(max-width:720px){.hero,.anat{grid-template-columns:1fr}.anat figure{position:static;max-width:300px;margin:auto}.match{grid-template-columns:1fr;gap:3px}main{padding:12px 12px 40px}.card{padding:14px}.score{font-size:52px}}
+@page{size:A4;margin:14mm 13mm 18mm}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;font-size:11pt;line-height:1.45}
+ header,.no-print,.wm{display:none!important}
+ main{padding:0;max-width:none}
+ .view{display:none!important}.view.print{display:block!important}
+ .printonly{display:block}
+ .card{box-shadow:none;margin:8px 0;padding:11px}
+ .card,.tip,.note,.sum,tr,figure{break-inside:avoid}
+ h2,h3{break-after:avoid}
+ .view.print+.view.print{break-before:page}
+ .grid{grid-template-columns:1fr 1fr;gap:8px}.grid>.card{margin:0}
+ .anat{display:block}.anat figure{position:static;width:62mm;margin:auto}
+ .organ.sel{border:1px solid var(--line);background:#fff}.org.sel{filter:none;stroke:none}
+ .hero{grid-template-columns:1.4fr 1fr}
+ .stamp{display:block;position:fixed;right:0;bottom:0}
+ body{font-size:10.5pt}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <div class="brand">🍎 Petualangan Pencernaan<small>IPAS Kelas VI SD/MI • Bab 1</small><small>Copyright 2026 Siti Sundari, M.Pd.</small></div>
+  <div style="font-size:13px;text-align:right">Progres <b id="pct">0%</b></div>
+ </div>
+ <nav id="nav" aria-label="Menu utama"></nav>
+ <div class="prog" role="progressbar" aria-label="Progres belajar" aria-valuemin="0" aria-valuemax="100" id="progbar"><i id="progi"></i></div>
+</header>
+<main>
+<!-- ===== BERANDA ===== -->
+<section class="view on" id="home">
+ <div class="card hero">
+  <div>
+   <span class="pill">Ilmu Pengetahuan Alam dan Sosial</span><span class="pill">Kelas VI SD/MI</span>
+   <h1>Makanan Bergizi untuk Kesehatan Pencernaanmu</h1>
+   <p>Ke mana perginya makanan dalam tubuhmu? Bagaimana makanan memengaruhi kehidupanmu? Ayo cari tahu!</p>
+   <div class="row no-print"><button class="btn" data-go="peta">🚀 Mulai Belajar</button></div>
+  </div>
+  <svg viewBox="0 0 240 220" role="img" aria-label="Ilustrasi apel tersenyum, wortel, dan segelas air">
+   <circle cx="120" cy="110" r="104" fill="#fff"/>
+   <path d="M105 75c-48-25-78 22-58 72 15 38 38 45 58 31 20 14 45 7 58-31 20-50-10-97-58-72z" fill="#ef5b55"/>
+   <path d="M105 74q-3-25 13-37" stroke="#6b4226" stroke-width="7" fill="none"/><path d="M117 46q27-27 46-3-24 22-46 3z" fill="#43a860"/>
+   <circle cx="85" cy="115" r="6" fill="#3a1d1d"/><circle cx="125" cy="115" r="6" fill="#3a1d1d"/><path d="M82 136q23 26 47 0" stroke="#3a1d1d" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <path d="M170 105l36 9-39 82z" fill="#f59f30"/><path d="M188 108q-6-27 8-38 7 20-1 39q10-25 27-20-8 21-28 23z" fill="#43a860"/>
+   <path d="M18 128h42l-6 62H24z" fill="#cdeeff" stroke="#3b78d8" stroke-width="3"/><path d="M22 147h34l-4 39H26z" fill="#63b8f0"/>
+  </svg>
+ </div>
+ <div class="grid" id="menu"></div>
+ <div class="card no-print"><h3>📈 Progres Belajarmu</h3><div id="checklist"></div><button class="btn alt" id="btnReset">Hapus progres</button> <span id="resetMsg" aria-live="polite"></span></div>
+</section>
+
+<!-- ===== PETA ===== -->
+<section class="view print" id="peta">
+ <div class="printonly"><h1>Modul Belajar IPAS Kelas VI SD/MI<br>Bab 1: Makanan Bergizi untuk Kesehatan Pencernaanmu</h1><p>Nama: ____________________ &nbsp; Kelas: ________</p></div>
+ <h2>🗺️ Peta Pembelajaran</h2>
+ <div class="card"><h3>🎯 Tujuan Pembelajaran</h3>
+  <p><b>Tujuan bab:</b> mengidentifikasi dan menjelaskan organ penyusun sistem pencernaan serta proses di dalamnya, lalu menggunakan informasi itu untuk merefleksikan cara menjaga kesehatan melalui pilihan makanan yang tepat.</p>
+  <p>Setelah belajar, kamu dapat:</p>
+  <ol><li>mengurutkan organ pencernaan dan menjelaskan fungsinya;</li><li>membedakan pencernaan mekanis dan kimiawi;</li><li>menjelaskan zat gizi, manfaat, dan sumbernya;</li><li>menerapkan panduan Isi Piringku serta membaca informasi gizi dan batas gula, garam, lemak;</li><li>menilai pengaruh tren makanan dan gaya hidup;</li><li>mengenali gangguan pencernaan dan penyakit terkait pola hidup, serta memilih kebiasaan sehat.</li></ol>
+  <span class="pill">enzim</span><span class="pill">gizi</span><span class="pill">konsumsi</span><span class="pill">makanan</span><span class="pill">pencernaan</span>
+ </div>
+ <div class="card"><h3>📋 Kisi-Kisi Materi dan Soal</h3><div class="tw"><table>
+  <thead><tr><th>No</th><th>Materi</th><th>Indikator: peserta didik dapat …</th><th>Subbab</th></tr></thead>
+  <tbody id="kisi"></tbody></table></div>
+  <p style="font-size:14px">Satu sesi uji berisi 20 soal: 8 mudah, 8 sedang, 4 sulit (A = 7 soal, B = 7 soal, C = 6 soal). Bentuk soal: pilihan ganda, benar-salah, menjodohkan, dan isian singkat. Soal dipilih acak dari bank soal, sehingga tidak semua indikator selalu muncul dalam satu sesi.</p>
+ </div>
+ <div class="card"><h3>🧭 Peta Konsep: Sistem Pencernaan</h3>
+  <p><b>Fungsi:</b> mengolah makanan agar zat gizinya dapat diserap dan dipakai tubuh, antara lain sebagai energi untuk beraktivitas.</p>
+  <div class="grid">
+   <div class="card tile" style="--c:#5b4bd6"><b>Organ dan proses</b><br>Mulut, kerongkongan, lambung, usus halus, usus besar, rektum, anus</div>
+   <div class="card tile" style="--c:#d9534f"><b>Gangguan dan penyakit</b><br>Maag dan GERD, diare. Terkait pola makan dan pola hidup: obesitas, diabetes</div>
+   <div class="card tile" style="--c:#0f8a7e"><b>Cara menjaga kesehatan</b><br>Makan teratur dan bergizi, batasi gula-garam-lemak, hidup sehat, rutin bergerak</div>
+  </div>
+ </div>
+ <div class="card no-print"><h3>🪜 Urutan Belajar</h3><ol class="flow"><li>A. Cara kerja pencernaan</li><li>B. Makanan sehat</li><li>C. Pencernaan sehat</li><li>Latihan terbimbing</li><li>Uji pemahaman</li></ol></div>
+ <div class="row no-print"><button class="btn" data-go="mA">Lanjut ke Materi A ➜</button><button class="btn alt" data-print>🖨️ Cetak materi</button></div>
+</section>
+
+<!-- ===== MATERI A ===== -->
+<section class="view print" id="mA">
+ <h2>A. Begini Cara Kerja Sistem Pencernaan</h2>
+ <div class="card"><p>Seperti mesin memerlukan bahan bakar, tubuhmu memerlukan makanan. Makanan adalah sumber <b>energi kimia</b>. Namun, tubuh tidak bisa langsung memakainya. Makanan harus diolah dulu agar <b>zat gizinya dapat diserap</b>.</p>
+ <p>Perjalanan ini panjang. Lamanya dipengaruhi jenis dan jumlah makanan, kondisi kesehatan, dan aktivitas tubuh.</p>
+ <ol class="flow" aria-label="Alur makanan"><li>Mulut</li><li>Kerongkongan</li><li>Lambung</li><li>Usus halus</li><li>Usus besar</li><li>Rektum</li><li>Anus</li></ol></div>
+ <div class="grid">
+  <div class="card tile" style="--c:#f59f30"><div class="ico">🦷</div><h3>Pencernaan mekanis</h3><p>Makanan dihancurkan dengan <b>gerakan</b>. Contoh: gigi mengunyah di mulut dan otot lambung mengolah makanan.</p></div>
+  <div class="card tile" style="--c:#0f8a7e"><div class="ico">🧪</div><h3>Pencernaan kimiawi</h3><p>Makanan diurai dengan bantuan <b>zat pencernaan</b>. Contoh: enzim dalam air liur, serta enzim dan asam di lambung.</p></div>
+ </div>
+ <h3 style="margin-top:20px">🔎 Jelajahi Organ Pencernaan</h3>
+ <p class="no-print">Ketuk nomor organ pada gambar atau ketuk kartunya.</p>
+ <div class="anat">
+  <figure>
+  <svg viewBox="0 0 300 470" role="img" aria-label="Diagram sederhana sistem pencernaan dengan nomor 1 sampai 7">
+   <path d="M150 8c-35 0-55 22-55 52 0 20 8 33 22 42v18c-55 8-80 35-80 80l-8 262h242l-8-262c0-45-25-72-80-80v-18c14-9 22-22 22-42 0-30-20-52-55-52z" fill="#ffe3cc"/>
+   <path d="M116 178q-45 5-48 48 25 22 80 4l5-45z" fill="#a8503c"/><ellipse cx="121" cy="231" rx="11" ry="16" fill="#5f9e45"/>
+   <rect x="145" y="240" width="62" height="13" rx="6" fill="#e9b949"/>
+   <path class="org" data-o="0" d="M126 74q24-14 48 0-5 27-24 27t-24-27z" fill="#e0646f"/>
+   <path class="org" data-o="1" d="M144 98h13v83q8 12 20 14l-9 13q-24-10-24-34z" fill="#f08a8a"/>
+   <path class="org" data-o="2" d="M169 192q16-24 40-9 25 24 3 52-22 25-62 13l5-18q29 4 31-11 2-12-18-14z" fill="#ef7f45"/>
+   <path class="org" data-o="4" d="M80 392V270q0-14 14-14h118q14 0 14 14v112q0 14-14 14h-38v22h-23v-45h50V282H101v100h8v24H92q-12-1-12-14z" fill="#8d6cc9"/>
+   <g class="org" data-o="3"><rect x="108" y="288" width="86" height="82" rx="20" fill="#f7b4a4"/><path d="M118 303h60q14 12 0 17h-50q-14 11 0 17h50q14 11 0 17h-58" fill="none" stroke="#c95f57" stroke-width="8" stroke-linecap="round"/></g>
+   <rect class="org" data-o="5" x="143" y="416" width="31" height="27" rx="9" fill="#3b78d8"/>
+   <ellipse class="org" data-o="6" cx="158" cy="454" rx="17" ry="9" fill="#23304a"/>
+   <g class="num"><circle cx="186" cy="82" r="11"/><text x="186" y="86">1</text><circle cx="127" cy="140" r="11"/><text x="127" y="144">2</text><circle cx="212" cy="214" r="11"/><text x="212" y="218">3</text><circle cx="151" cy="329" r="11"/><text x="151" y="333">4</text><circle cx="64" cy="320" r="11"/><text x="64" y="324">5</text><circle cx="198" cy="431" r="11"/><text x="198" y="435">6</text><circle cx="198" cy="458" r="11"/><text x="198" y="462">7</text></g>
+   <text x="27" y="187" font-size="12" fill="#23304a">Hati</text><path d="M45 193l30 17" stroke="#23304a"/>
+   <text x="8" y="257" font-size="12" fill="#23304a">Empedu</text><path d="M56 252l57-17" stroke="#23304a"/>
+   <text x="232" y="264" font-size="12" fill="#23304a">Pankreas</text><path d="M236 255l-31-8" stroke="#23304a"/>
+  </svg>
+  <figcaption>Gambar penyederhanaan, bukan ukuran sebenarnya. Hati, empedu, dan pankreas membantu pencernaan, tetapi tidak dilewati makanan.</figcaption>
+  </figure>
+  <div id="organs"></div>
+ </div>
+ <div class="card"><h3>🫗 Peran hati, empedu, dan pankreas</h3><ul><li><b>Hati</b> menghasilkan cairan empedu dan membantu menetralkan racun (detoksifikasi).</li><li><b>Cairan empedu</b> membantu mencerna lemak dan membantu penyerapan zat gizi.</li><li><b>Pankreas</b> menghasilkan enzim pencernaan yang bercampur dengan kimus di usus halus.</li></ul></div>
+ <div class="card"><h3>🧫 Istilah Penting</h3><div class="tw"><table><tr><th>Istilah</th><th>Arti</th></tr><tr><td>Enzim</td><td>Zat yang membantu proses penguraian makanan.</td></tr><tr><td>Gerak peristaltik</td><td>Gerakan meremas dan mendorong makanan di saluran pencernaan.</td></tr><tr><td>Kimus</td><td>Bubur makanan hasil olahan lambung.</td></tr><tr><td>Feses (tinja)</td><td>Ampas makanan yang dikeluarkan tubuh.</td></tr><tr><td>Defekasi</td><td>Proses mengeluarkan feses.</td></tr></table></div></div>
+ <div class="tip"><b>🏠 Dalam keseharian:</b> saat sarapan, kunyah roti atau nasi sampai lunak. Makan terburu-buru bisa membuatmu tersedak dan makanan lebih sulit dicerna.</div>
+ <div class="card"><h3>👣 Coba Amati: Makanan Diremas dan Dikunyah</h3><p>Lakukan berkelompok dengan pendampingan guru.</p><p><b>Bagian 1.</b> Siapkan roti, biskuit, buah, kacang (boleh diganti bahan lain yang teksturnya berbeda), kantong plastik, air hangat (jangan panas), kertas, dan pengukur waktu. Masukkan tiap bahan ke kantong terpisah, beri air hangat, ikat, lalu remas sekitar 2 menit. Keluarkan, amati teksturnya, catat, dan diskusikan. Bahan percobaan jangan dimakan.</p><p><b>Bagian 2 (pembanding).</b></p><ol><li>Cuci tangan. Siapkan makanan yang teksturnya berbeda, misalnya roti dan buah. Pastikan kamu tidak alergi.</li><li>Kunyah satu makanan selama 10 detik, lalu rasakan teksturnya.</li><li>Kunyah kembali selama 2 menit, lalu rasakan lagi. Jangan sambil berbicara atau bercanda.</li><li>Bandingkan keduanya dan tulis hasilnya.</li></ol><p><b>Diskusikan:</b> Mengapa mengunyah itu penting? Sebaiknya makanan dikunyah sampai halus atau secukupnya? Apakah lama mengunyah tiap makanan sama?</p></div>
+ <div class="sum"><b>📝 Rangkuman A:</b> Makanan berjalan dari mulut → kerongkongan → lambung → usus halus → usus besar → rektum → anus. Pencernaan mekanis memakai gerakan. Pencernaan kimiawi memakai enzim dan zat pencernaan. Sari makanan diserap di usus halus. Air dan elektrolit dari sisa makanan diserap di usus besar.</div>
+ <div class="row no-print"><button class="btn" data-done="mA">✅ Saya sudah mempelajari A</button><button class="btn alt" data-go="home">🏠 Menu utama</button><button class="btn alt" data-go="mB">Materi B ➜</button><button class="btn alt" data-print>🖨️ Cetak materi</button></div>
+</section>
+
+<!-- ===== MATERI B ===== -->
+<section class="view print" id="mB">
+ <h2>B. Makanan Sehat untuk Tubuhku</h2>
+ <div class="card"><p>Gizi memberi <b>energi</b> serta zat untuk <b>pertumbuhan dan perbaikan tubuh</b>. Gizi seimbang membantu menjaga kesehatan dan penting untuk mencegah <b>stunting</b> (gangguan pertumbuhan pada anak). Satu jenis makanan saja tidak cukup. Makanlah beragam: makanan pokok, lauk-pauk, sayur, dan buah.</p></div>
+ <h3>🌈 Tujuh Zat Gizi Utama</h3><div class="grid" id="nutri"></div>
+ <div class="card hero"><div><h3>🍽️ Isi Piringku</h3><p>Pedoman dari Kementerian Kesehatan RI sesuai gizi seimbang. Tujuannya memandu kita mengatur ragam dan susunan makanan.</p><ul><li><b>Setengah piring:</b> sayur dan buah.</li><li><b>Setengah piring lagi:</b> makanan pokok dan lauk-pauk.</li></ul><p><b>Anjuran pendamping:</b> cuci tangan pakai sabun, aktivitas fisik 30 menit setiap hari, pantau berat badan, minum air putih minimal 8 gelas sehari, dan batasi gula, garam, lemak.</p></div>
+  <svg viewBox="0 0 240 240" role="img" aria-label="Piring: setengah sayur dan buah, setengah makanan pokok dan lauk"><circle cx="120" cy="120" r="115" fill="#fff" stroke="#b9c4da" stroke-width="6"/><path d="M120 18A102 102 0 0 0 120 222z" fill="#bce8b4"/><path d="M120 18A102 102 0 0 1 120 222z" fill="#ffe3a3"/><path d="M120 18v204" stroke="#fff" stroke-width="7"/><g font-size="28" text-anchor="middle"><text x="70" y="82">🥦🥕</text><text x="70" y="182">🍌🍊</text><text x="170" y="82">🍚🌽</text><text x="170" y="182">🐟🥚</text></g><g font-size="14" font-weight="bold" text-anchor="middle" fill="#23304a"><text x="70" y="115">Sayur dan</text><text x="70" y="133">buah</text><text x="171" y="115">Makanan</text><text x="171" y="133">pokok, lauk</text></g></svg>
+ </div>
+ <div class="card"><h3>🧂 Batas Gula, Garam, dan Lemak (G4 G1 L5)</h3>
+  <div class="grid">
+   <div class="card tile" style="--c:#e86a92"><div class="ico">🍬</div><b>Gula</b><br>4 sendok makan<br>(50 gram)</div>
+   <div class="card tile" style="--c:#3b78d8"><div class="ico">🧂</div><b>Garam</b><br>1 sendok teh<br>(5 gram garam = 2.000 mg natrium)</div>
+   <div class="card tile" style="--c:#e0a100"><div class="ico">🧈</div><b>Lemak</b><br>5 sendok makan minyak<br>(67 gram)</div>
+  </div>
+  <p>Angka ini adalah <b>batas paling banyak</b> per orang per hari menurut anjuran umum Kemenkes, <b>bukan target</b> yang harus dihabiskan. Kebutuhan anak bisa lebih rendah. Tanyakan kepada tenaga kesehatan. Hitungannya mencakup gula, garam, dan lemak dari semua makanan dan minuman.</p>
+  <p style="font-size:13px">Sumber angka: Kementerian Kesehatan RI, kemkes.go.id, “Cegah Meningkatnya Diabetes, Jangan Berlebihan Konsumsi Gula, Garam, Lemak” (2024).</p>
+ </div>
+ <div class="card hero"><div><h3>🏷️ Cara Membaca Label Kemasan</h3><ol><li>Periksa <b>tanggal kedaluwarsa</b> dan bahan utama.</li><li>Lihat <b>takaran saji</b> dan <b>jumlah sajian per kemasan</b>.</li><li>Cari gula, natrium (garam), dan lemak. Angka biasanya tertulis <b>per sajian</b>.</li><li>Jika satu kemasan dihabiskan: <b>angka per sajian × jumlah sajian</b>.</li><li>Bandingkan dengan batas harian. Ingat, kamu juga makan makanan lain.</li></ol></div>
+  <svg viewBox="0 0 240 230" role="img" aria-label="Contoh label rekaan: 2 sajian per kemasan, gula 12 gram per sajian"><rect x="8" y="6" width="224" height="218" rx="10" fill="#fff" stroke="#23304a" stroke-width="3"/><g fill="#23304a" font-size="14"><text x="22" y="32" font-weight="bold" font-size="16">INFORMASI NILAI GIZI</text><text x="22" y="55">Minuman “Segar” (rekaan)</text><text x="22" y="80">Takaran saji: 200 mL</text><text x="22" y="102">Sajian per kemasan: 2</text><path d="M20 115h200" stroke="#23304a" stroke-width="4"/><text x="22" y="138" font-weight="bold">Per sajian:</text><text x="22" y="162">Gula ............ 12 g</text><text x="22" y="184">Natrium ....... 50 mg</text><text x="22" y="206">Lemak ........... 0 g</text></g></svg>
+ </div>
+ <div class="tip"><b>🧮 Contoh hitungan:</b> pada label rekaan, gula = 12 g × 2 sajian = <b>24 g</b> jika satu botol dihabiskan. Itu hampir setengah dari batas 50 g sehari.</div>
+ <div class="card"><h3>📊 Coba Selidiki Sarapan Temanmu</h3><ol><li>Tanyakan menu sarapan: sumber karbohidrat, protein, lemak, vitamin dan mineral (sayur atau buah), serta minumannya.</li><li>Catat “lengkap” atau “tidak lengkap”, lalu hitung dengan turus.</li><li>Buat diagram batang dan tulis kesimpulanmu. Jangan mengejek menu teman, ya.</li></ol></div>
+ <div class="card"><h3>🏠 Tantangan di Rumah</h3><p>Baca label makanan atau minuman yang biasa dikonsumsi keluargamu. Mana yang cukup sesekali saja? Jelaskan alasannya dan bagikan kepada keluarga. Lalu kelompokkan menjadi <b>makanan sehat</b> atau <b>makanan rekreasional</b>, disertai alasan: burger, buah potong, sup ikan, telur mata sapi, mi instan, jus buah, sup sayur, nasi uduk, ayam goreng tepung, dan sosis bakar. Pertimbangkan bahan, cara memasak, dan kandungan gula, garam, serta lemaknya.</p></div>
+ <div class="sum"><b>📝 Rangkuman B:</b> Tubuh memerlukan karbohidrat, protein, lemak, vitamin, mineral, serat, dan air. Isi Piringku: setengah sayur dan buah, setengah makanan pokok dan lauk. Baca label dan batasi gula, garam, serta lemak.</div>
+ <div class="row no-print"><button class="btn" data-done="mB">✅ Saya sudah mempelajari B</button><button class="btn alt" data-go="home">🏠 Menu utama</button><button class="btn alt" data-go="mC">Materi C ➜</button><button class="btn alt" data-print>🖨️ Cetak materi</button></div>
+</section>
+
+<!-- ===== MATERI C ===== -->
+<section class="view print" id="mC">
+ <h2>C. Pencernaan Sehat, Tubuh Kuat</h2>
+ <div class="card"><h3>📱 Tren Makanan</h3><p><b>Mokbang</b> adalah tayangan orang makan dalam porsi sangat besar. Jangan ditiru, karena tubuh hanya perlu makanan yang cukup dan bergizi. Tren makanan super pedas atau porsi raksasa juga dapat mengganggu lambung, bahkan membahayakan nyawa.</p>
+ <p><b>Makanan rekreasional</b> boleh dimakan, tetapi <b>tidak terus-menerus</b>. Contohnya mi instan, minuman tinggi kalori, makanan ringan, dan makanan cepat saji. Makanan ini umumnya tinggi gula, garam, atau lemak. <b>Junk food</b> adalah makanan tinggi kalori karena kadar gula, garam, dan lemaknya tinggi.</p></div>
+ <div class="note">Sistem pencernaan dapat terganggu karena <b>masuknya kuman</b>, <b>pola makan tidak teratur</b>, atau <b>gaya hidup</b>.</div>
+ <div class="grid">
+  <div class="card tile" style="--c:#18794e"><h3>👍 Kebiasaan baik</h3><ul><li>Makan teratur, beragam, dan bergizi</li><li>Cuci tangan pakai sabun</li><li>Minum air putih yang cukup</li><li>Rutin bergerak atau berolahraga</li><li>Istirahat cukup dan kelola stres</li><li>Pilih makanan dan minuman yang bersih</li></ul></div>
+  <div class="card tile" style="--c:#d9534f"><h3>👎 Kurangi atau hindari</h3><ul><li>Sering telat makan</li><li>Makan berlebihan karena ikut tren</li><li>Terlalu sering makan makanan rekreasional</li><li>Kurang bergerak</li><li>Makan makanan yang mungkin tercemar kuman</li></ul></div>
+ </div>
+ <h3 style="margin-top:20px">🩺 Gangguan dan Penyakit yang Perlu Dikenali</h3>
+ <div class="grid">
+  <div class="card tile" style="--c:#ef7f45"><div class="ico">🔥</div><h3>Maag</h3><p>Gejalanya mirip GERD, tetapi berbeda. Penyebabnya antara lain <b>iritasi dinding lambung</b> dan <b>asam lambung meningkat</b>.</p></div>
+  <div class="card tile" style="--c:#d9534f"><div class="ico">⬆️</div><h3>GERD</h3><p><b>Otot bagian bawah kerongkongan melemah</b> sehingga asam lambung naik. Timbul rasa terbakar di kerongkongan, dada, atau perut atas.</p></div>
+  <div class="card tile" style="--c:#8d6cc9"><div class="ico">⚖️</div><h3>Obesitas</h3><p>Berat badan melebihi batas normal karena lemak menumpuk. Faktornya: porsi besar, sering makan makanan berkalori tinggi dan siap saji, keturunan, serta kurang bergerak. Obesitas bukan penyakit organ pencernaan saja, tetapi berkaitan erat dengan pola makan.</p></div>
+  <div class="card tile" style="--c:#3b78d8"><div class="ico">💧</div><h3>Diare</h3><p>BAB lebih sering dari biasanya dan feses cair. Pada anak, penyebab utamanya biasanya infeksi virus atau bakteri, misalnya <b>rotavirus</b> dan <b>Salmonella</b>. Sanitasi buruk meningkatkan risikonya. Cegah kekurangan cairan dan segera beri tahu orang dewasa.</p></div>
+ </div>
+ <div class="tip"><b>🌿 Maag dan GERD:</b> kondisinya dapat membaik dengan memperbaiki pola makan, beralih ke gaya hidup sehat, dan mengelola kecemasan atau stres. Jika keluhan berlanjut, periksakan ke tenaga kesehatan.</div>
+ <div class="card tile" style="--c:#e0a100"><h3>🩸 Diabetes</h3><p>Diabetes membuat <b>kadar gula dalam darah tinggi</b>. <b>Insulin</b> adalah hormon yang membantu mengatur gula darah. Diabetes terjadi ketika insulin kurang atau tidak bekerja dengan baik.</p>
+  <ul><li><b>Tipe 1:</b> tubuh sangat kekurangan insulin, umumnya karena sistem kekebalan merusak sel pembuat insulin. Tipe ini <b>bukan disebabkan karena anak terlalu banyak makan gula</b>.</li><li><b>Tipe 2:</b> berkaitan erat dengan pola hidup, misalnya berat badan berlebih dan kurang bergerak. Faktor keturunan juga berperan.</li></ul>
+  <p><b>Tanda yang dapat muncul pada diabetes tipe 1 anak:</b> mudah haus dan lapar, berat badan turun, mengompol, lekas marah, prestasi sekolah menurun, infeksi kulit berulang, atau gatal pada area kemaluan. Tanda ini tidak cukup untuk memastikan penyakit. Beri tahu orang tua agar diperiksa dokter.</p>
+  <p>Diabetes yang tidak ditangani dapat mengganggu saraf, pembuluh darah, ginjal, dan bagian tubuh lain.</p></div>
+ <div class="note"><b>Catatan untuk guru:</b> pembedaan tipe 1 dan tipe 2 ditambahkan untuk memperjelas uraian buku, agar peserta didik tidak menyimpulkan bahwa semua diabetes disebabkan oleh makanan manis.</div>
+ <div class="tip"><b>🚨 Jangan mendiagnosis sendiri.</b> Jika sakit perut berat atau terus berulang, muntah terus, ada darah, atau tubuh sangat lemas, segera beri tahu orang tua atau guru untuk mendapat pertolongan tenaga kesehatan. Jangan mengejek bentuk atau berat badan siapa pun.</div>
+ <div class="sum"><b>📝 Rangkuman C:</b> Bijaklah terhadap tren makanan. Kenali maag, GERD, diare, serta obesitas dan diabetes. Jaga kesehatan dengan makan teratur dan bergizi, menjaga kebersihan, membatasi gula-garam-lemak, dan rutin bergerak.</div>
+ <div class="card"><h3>💭 Refleksiku</h3><p>Satu kebiasaan makan yang sudah baik: ______________________</p><p>Satu kebiasaan yang ingin aku perbaiki mulai minggu ini: ______________________</p><p>Bagian yang masih ingin aku pelajari: ______________________</p></div>
+ <div class="row no-print"><button class="btn" data-done="mC">✅ Saya sudah mempelajari C</button><button class="btn alt" data-go="home">🏠 Menu utama</button><button class="btn alt" data-go="latihan">Ke Latihan ➜</button><button class="btn alt" data-print>🖨️ Cetak materi</button></div>
+</section>
+
+<section class="view" id="latihan"><h2>🧩 Latihan Terbimbing</h2><div id="latBox"></div></section>
+<section class="view" id="uji"><h2>🏆 Uji Pemahaman</h2><div id="ujiBox"></div></section>
+</main>
+<footer class="wm">Copyright 2026 Siti Sundari, M.Pd.<br>Disusun dari buku IPAS SD/MI Kelas VI, Edisi Revisi 2025 (Kemendikdasmen), Bab 1. Ilustrasi dan soal dibuat baru. Bukan pengganti nasihat dokter.</footer>
+<div class="stamp">Copyright 2026 Siti Sundari, M.Pd.</div>
+<script>
+"use strict";
+/* ===== DATA MATERI ===== */
+const KISI = [
+ ["Organ dan alur pencernaan","mengurutkan organ pencernaan","A"],
+ ["Fungsi organ","menjelaskan fungsi organ dan organ pendukung","A"],
+ ["Proses pencernaan","membedakan proses mekanis dan kimiawi","A"],
+ ["Zat gizi","menjelaskan manfaat dan sumber zat gizi","B"],
+ ["Gizi seimbang","menerapkan panduan Isi Piringku","B"],
+ ["Label dan batas GGL","membaca label serta membandingkannya dengan batas harian","B"],
+ ["Tren dan gaya hidup","menilai pengaruh pilihan makanan dan kebiasaan","C"],
+ ["Gangguan dan penyakit","mengenali ciri dan faktor gangguan pencernaan atau penyakit terkait pola hidup","C"],
+ ["Menjaga kesehatan","memilih tindakan untuk menjaga kesehatan","C"]];
+const ORGANS = [
+ ["Mulut","Pintu masuk makanan. Ada gigi, lidah, dan kelenjar air liur. Gigi menghancurkan makanan (mekanis). Air liur melunakkan makanan dan enzimnya mulai mengurai makanan (kimiawi). Lidah membantu mendorong makanan untuk ditelan."],
+ ["Kerongkongan (esofagus)","Saluran seperti pipa elastis dari mulut ke lambung. Makanan didorong dengan gerak peristaltik."],
+ ["Lambung","Bentuknya mirip huruf J, di perut sebelah kiri, tepat di bawah rongga dada. Otot lambung mengolah makanan (mekanis), dibantu enzim dan asam lambung (kimiawi). Hasilnya kimus. Pengosongan lambung memerlukan sekitar 2–4 jam."],
+ ["Usus halus","Organ pencernaan terpanjang, sekitar 6 meter. Kimus bercampur dengan enzim dari pankreas dan cairan empedu. Dindingnya menyerap sari makanan untuk diedarkan ke seluruh tubuh."],
+ ["Usus besar","Panjangnya sekitar 1,5 meter. Menyerap air dan elektrolit dari sisa makanan. Menjadi tempat hidup mikroorganisme baik, misalnya Lactobacillus."],
+ ["Rektum","Bagian ujung usus besar. Menyimpan sementara feses sebelum dikeluarkan."],
+ ["Anus","Bagian akhir sistem pencernaan, yaitu lubang tempat keluarnya feses (defekasi)."]];
+const NUTRI = [
+ ["🍚","Karbohidrat","Sumber energi utama.","Beras, jagung, sagu, gandum, umbi","#e0a100"],
+ ["🐟","Protein","Membantu pertumbuhan dan memperbaiki sel tubuh.","Ikan, daging, keju, kacang tanah, polong-polongan","#d9534f"],
+ ["🥥","Lemak","Membantu penyerapan vitamin, melindungi organ, dan menjaga suhu tubuh.","Santan, kacang-kacangan, daging, ikan, susu","#ef7f45"],
+ ["🍊","Vitamin","Menjaga daya tahan dan fungsi tubuh.","Buah dan sayur","#18794e"],
+ ["🥛","Mineral","Mendukung pertumbuhan, keseimbangan cairan, saraf, otot, tulang, dan gigi.","Susu, buah, sayur","#3b78d8"],
+ ["🥬","Serat","Melancarkan pencernaan dan buang air besar.","Sayur, buah, gandum","#0f8a7e"],
+ ["💧","Air","Melarutkan zat makanan, membantu membawa zat gizi, dan menjaga tubuh.","Air minum, buah, sayur","#5b4bd6"]];
+
+/* ===== BANK SOAL: s=subbab, l=level, k=indikator. t: pg | bs | isi | jodoh ===== */
+const pg=(s,l,k,q,o,e)=>({t:"pg",s,l,k,q,o,a:o[0],e});           // opsi pertama = kunci (diacak saat tampil)
+const bs=(s,l,k,q,a,e)=>({t:"bs",s,l,k,q,o:["Benar","Salah"],a:a?"Benar":"Salah",e});
+const isi=(s,l,k,q,acc,e)=>({t:"isi",s,l,k,q,acc,a:acc[0],e});
+const jo=(s,l,k,q,pairs,e)=>({t:"jodoh",s,l,k,q,pairs,e});
+const M="Mudah",S="Sedang",H="Sulit";
+const BANK=[
+ // A mudah (diambil 3)
+ pg("A",M,1,"Setelah ditelan dari mulut, makanan masuk ke …",["kerongkongan","usus besar","lambung","rektum"],"Urutannya: mulut → kerongkongan → lambung."),
+ pg("A",M,2,"Organ yang menjadi tempat utama penyerapan sari makanan adalah …",["usus halus","kerongkongan","anus","mulut"],"Dinding usus halus menyerap sari makanan."),
+ isi("A",M,1,"Isilah: organ berbentuk mirip huruf J yang mengolah makanan menjadi kimus adalah …",["lambung"],"Lambung mengolah makanan menjadi kimus."),
+ bs("A",M,2,"Rektum menyimpan sementara feses sebelum dikeluarkan.",true,"Rektum adalah tempat penyimpanan sementara feses."),
+ isi("A",M,2,"Gerakan meremas dan mendorong makanan di kerongkongan disebut gerak …",["peristaltik","gerak peristaltik"],"Namanya gerak peristaltik."),
+ // A sedang (3)
+ pg("A",S,3,"Manakah contoh pencernaan mekanis?",["Gigi menghancurkan potongan apel","Enzim mengurai makanan","Asam membantu mengolah makanan secara kimia","Enzim pankreas bercampur dengan kimus"],"Pencernaan mekanis mengandalkan gerakan, misalnya mengunyah."),
+ jo("A",S,2,"Jodohkan organ dengan perannya.",[["Mulut","Tempat gigi mengunyah makanan"],["Lambung","Mengubah makanan menjadi kimus"],["Usus besar","Menyerap air dari sisa makanan"],["Anus","Tempat keluarnya feses"]],"Setiap organ memiliki tugas dalam urutan pencernaan."),
+ bs("A",S,2,"Makanan melewati bagian dalam hati sebelum sampai di usus halus.",false,"Hati membantu pencernaan dengan menghasilkan empedu, tetapi tidak dilewati makanan."),
+ pg("A",S,2,"Cairan empedu terutama membantu mencerna …",["lemak","air","serat","mineral"],"Cairan empedu membantu mencerna lemak."),
+ pg("A",S,1,"Urutan yang benar setelah lambung adalah …",["usus halus → usus besar → rektum → anus","usus besar → usus halus → rektum → anus","usus halus → rektum → usus besar → anus","kerongkongan → usus halus → anus → rektum"],"Setelah lambung: usus halus, usus besar, rektum, anus."),
+ // A sulit (1)
+ pg("A",H,3,"Beni mengunyah nasi hingga lunak. Mengapa dua jenis pencernaan terjadi di mulutnya?",["Gigi menghancurkan nasi dan enzim air liur mulai mengurainya","Gigi menyerap sari nasi dan lidah membuat feses","Lidah mengeluarkan asam lambung dan gigi menyerap air","Air liur mendorong nasi langsung ke usus besar"],"Gigi bekerja secara mekanis, sedangkan enzim air liur bekerja secara kimiawi."),
+ pg("A",H,2,"Jika dinding usus halus terganggu, proses yang paling langsung terdampak adalah …",["penyerapan sari makanan","pengunyahan makanan","penelanan di mulut","penyimpanan feses di rektum"],"Dinding usus halus bertugas menyerap sari makanan."),
+ // B mudah (3)
+ pg("B",M,4,"Zat gizi yang menjadi sumber energi utama adalah …",["karbohidrat","serat","mineral","air"],"Karbohidrat adalah sumber energi utama."),
+ isi("B",M,4,"Zat gizi dari sayur dan buah yang dikenal membantu melancarkan buang air besar adalah …",["serat"],"Serat membantu melancarkan pencernaan."),
+ bs("B",M,5,"Menurut Isi Piringku pada buku, setengah piring diisi sayur dan buah.",true,"Setengah lainnya diisi makanan pokok dan lauk-pauk."),
+ isi("B",M,5,"Anjuran minum air putih pada panduan di buku adalah minimal … gelas sehari. (tulis angkanya)",["8","delapan","8 gelas","delapan gelas"],"Anjurannya minimal 8 gelas sehari."),
+ pg("B",M,4,"Zat gizi yang membantu pertumbuhan dan memperbaiki sel tubuh adalah …",["protein","serat","air","gula tambahan"],"Protein membantu pertumbuhan dan perbaikan sel."),
+ // B sedang (2)
+ jo("B",S,4,"Jodohkan zat gizi dengan manfaat utamanya.",[["Karbohidrat","Sumber energi utama"],["Protein","Memperbaiki sel tubuh"],["Serat","Melancarkan buang air besar"],["Lemak","Membantu penyerapan vitamin"]],"Setiap zat gizi memiliki manfaat yang berbeda."),
+ pg("B",S,5,"Menu yang paling beragam dan sesuai gizi seimbang adalah …",["nasi, ikan, tumis kangkung, pisang, dan air putih","mi instan, nasi, kerupuk, dan teh manis","kentang goreng, roti, biskuit, dan soda","ayam goreng, sosis, nugget, dan sirop"],"Menu itu memuat makanan pokok, lauk, sayur, buah, dan air putih."),
+ pg("B",S,6,"Sebuah camilan berisi 3 sajian. Tiap sajian mengandung 8 gram gula. Jika semua dihabiskan, gula yang dikonsumsi adalah …",["24 gram","8 gram","11 gram","32 gram"],"8 g × 3 sajian = 24 g."),
+ bs("B",S,6,"Batas gula, garam, dan lemak harian adalah target yang harus selalu dihabiskan.",false,"Angka itu batas paling banyak, bukan target."),
+ // B sulit (2)
+ pg("B",H,6,"Satu botol berisi 2,5 sajian. Tiap sajian mengandung 14 gram gula. Jika satu botol dihabiskan, pernyataan yang tepat adalah …",["Gulanya 35 g, sehingga tersisa 15 g sebelum mencapai batas umum 50 g","Gulanya 14 g karena label selalu untuk satu botol","Gulanya 35 g, sehingga sudah melewati batas umum 50 g","Gulanya 28 g, sehingga tersisa 22 g"],"14 × 2,5 = 35 g. Sisa menuju batas 50 g adalah 15 g. Ini batas, bukan jatah yang harus dihabiskan."),
+ pg("B",H,5,"Lala alergi ikan. Pilihan pengganti sumber protein yang tepat, jika sudah dipastikan aman baginya, adalah …",["tempe atau tahu","sirop dan permen","semangka saja","kerupuk dan teh"],"Tempe dan tahu dapat menjadi sumber protein. Pastikan Lala tidak alergi terhadap bahannya."),
+ pg("B",H,6,"Dalam sehari, makanan Dodi sudah mengandung 1.600 mg natrium. Satu bungkus camilan berisi 2 sajian, masing-masing 300 mg natrium. Jika dihabiskan, total natriumnya …",["2.200 mg, melewati batas umum 2.000 mg","1.900 mg, masih di bawah 2.000 mg","2.000 mg, tepat di batas","1.600 mg, karena camilan tidak dihitung"],"1.600 + (2 × 300) = 2.200 mg."),
+ // C mudah (2)
+ pg("C",M,7,"Cara yang tepat menyikapi makanan rekreasional adalah …",["tidak mengonsumsinya terus-menerus","menjadikannya menu setiap kali makan","menghabiskan porsi terbesar agar kenyang","mengganti air putih dengan minuman manis"],"Makanan rekreasional bukan untuk dikonsumsi terus-menerus."),
+ pg("C",M,8,"Buang air besar lebih sering dengan feses cair merupakan ciri …",["diare","obesitas","GERD","stunting"],"Itu adalah ciri diare."),
+ bs("C",M,9,"Mencuci tangan dengan sabun sebelum makan membantu mencegah masuknya kuman.",true,"Kebersihan tangan membantu mencegah kuman penyebab diare."),
+ isi("C",M,8,"Kondisi berat badan melebihi batas normal karena penumpukan lemak disebut …",["obesitas"],"Kondisi itu disebut obesitas."),
+ // C sedang (3)
+ pg("C",S,8,"Penjelasan yang tepat tentang GERD adalah …",["otot bawah kerongkongan melemah sehingga asam lambung naik","usus besar menyerap terlalu banyak sari makanan","gigi tidak dapat menghasilkan insulin","feses disimpan di kerongkongan"],"Pada GERD, asam lambung naik karena otot bagian bawah kerongkongan melemah."),
+ jo("C",S,8,"Jodohkan kondisi dengan penjelasannya.",[["Maag","Dapat dipicu iritasi dinding lambung"],["GERD","Asam lambung naik ke kerongkongan"],["Diare","BAB sering dan feses cair"],["Obesitas","Lemak tubuh menumpuk berlebih"]],"Gejala bisa mirip, tetapi kondisinya berbeda."),
+ bs("C",S,8,"Semua diabetes pada anak terjadi karena terlalu banyak makan makanan manis.",false,"Diabetes tipe 1 umumnya terkait sistem kekebalan, bukan karena anak terlalu banyak makan gula."),
+ pg("C",S,7,"Temanmu ingin meniru tantangan makan porsi raksasa dari video. Saran terbaik adalah …",["tidak mengikutinya dan makan secukupnya","mencobanya saat sangat lapar","mencobanya tanpa mengunyah agar cepat","mengulanginya supaya terbiasa"],"Tren porsi raksasa berbahaya. Makanlah secukupnya."),
+ pg("C",S,9,"Kebiasaan yang membantu mengurangi risiko obesitas adalah …",["rutin bergerak dan mengatur pola makan","sering minum minuman manis","menonton sambil terus ngemil","selalu makan porsi sangat besar"],"Aktivitas fisik dan pola makan teratur membantu menjaga berat badan."),
+ // C sulit (1)
+ pg("C",H,9,"Sinta sering telat sarapan, hampir setiap hari makan camilan super pedas, dan jarang bergerak. Rencana perubahan terbaik adalah …",["makan teratur dan bergizi, mengurangi camilan super pedas, serta rutin bergerak","tidak makan seharian agar lambung beristirahat","tetap sama, lalu minum minuman manis","hanya berolahraga tanpa mengubah jadwal makan"],"Perubahan perlu mencakup jadwal makan, pilihan makanan, dan aktivitas fisik."),
+ pg("C",H,8,"Seorang anak sering sangat haus dan lapar, berat badannya turun, dan mulai mengompol lagi. Tindakan paling tepat adalah …",["memberi tahu orang tua agar anak segera diperiksa dokter","memastikan sendiri bahwa ia sakit maag","menyuruhnya berhenti minum agar tidak mengompol","menunggu beberapa bulan tanpa memberi tahu siapa pun"],"Tanda tersebut perlu diperiksa dokter. Kita tidak boleh menebak penyakit sendiri."),
+];
+const QUOTA={A:{Mudah:3,Sedang:3,Sulit:1},B:{Mudah:3,Sedang:2,Sulit:2},C:{Mudah:2,Sedang:3,Sulit:1}};
+
+/* ===== LATIHAN TERBIMBING: 3 tahap ===== */
+const h=(q,hint)=>Object.assign(q,{hint});
+const LAT=[
+ {n:"Tahap 1 · Jelajah Organ",d:"Ingat urutan organ dan prosesnya.",q:[
+  h(isi("A",M,1,"Alur: mulut → kerongkongan → … → usus halus. Isi bagian yang kosong.",["lambung"],"Setelah kerongkongan, makanan masuk ke lambung."),"Organ ini bentuknya mirip huruf J."),
+  h(pg("A",S,3,"Enzim membantu mengurai makanan. Ini termasuk pencernaan …",["kimiawi","mekanis"],"Penguraian dengan enzim adalah pencernaan kimiawi."),"Pikirkan: yang bekerja gerakan atau zat?"),
+  h(jo("A",H,2,"Pasangkan organ dengan tugasnya.",[["Kerongkongan","Mendorong makanan ke lambung"],["Usus halus","Menyerap sari makanan"],["Rektum","Menyimpan sementara feses"]],"Ingat perjalanan makanan dari atas ke bawah."),"Mulailah dari pasangan yang paling kamu yakini.")]},
+ {n:"Tahap 2 · Ahli Piring Sehat",d:"Gunakan Isi Piringku dan label gizi.",q:[
+  h(pg("B",M,5,"Piringmu sudah berisi nasi dan telur di satu setengah bagian. Setengah lainnya sebaiknya diisi …",["sayur dan buah","kerupuk dan sosis","kue dan permen"],"Setengah piring diisi sayur dan buah."),"Lihat bagian hijau pada gambar piring di Materi B."),
+  h(isi("B",S,6,"Sekotak susu berisi 2 sajian. Gula per sajian 9 gram. Jika dihabiskan, berapa gram gulanya? (tulis angka)",["18","18 gram","18 g"],"9 g × 2 = 18 g."),"Kalikan gula per sajian dengan jumlah sajian."),
+  h(pg("B",H,6,"Biskuit A: 2 sajian, masing-masing 10 g gula. Biskuit B: 4 sajian, masing-masing 7 g gula. Jika masing-masing satu kemasan dihabiskan, yang gulanya lebih banyak adalah …",["Biskuit B (28 g)","Biskuit A (20 g)","Keduanya sama"],"A = 2 × 10 = 20 g. B = 4 × 7 = 28 g. Angka per sajian yang kecil belum tentu totalnya kecil."),"Hitung total tiap kemasan terlebih dahulu.")]},
+ {n:"Tahap 3 · Detektif Hidup Sehat",d:"Selesaikan kasus sehari-hari.",q:[
+  h(bs("C",M,7,"Makanan rekreasional aman dijadikan menu utama setiap hari.",false,"Makanan rekreasional tidak untuk dikonsumsi terus-menerus."),"Ingat arti kata “sesekali”."),
+  h(pg("C",S,8,"Setelah jajan di tempat yang kotor, Rudi BAB cair berkali-kali. Gejala ini sesuai dengan ciri …",["diare","obesitas","stunting"],"BAB cair dan lebih sering adalah ciri diare. Rudi perlu memberi tahu orang dewasa, menjaga asupan cairan, dan diperiksa bila perlu."),"Perhatikan bentuk dan seringnya BAB."),
+  h(pg("C",H,9,"Kantin sekolah ingin membantu murid hidup sehat. Program yang paling lengkap adalah …",["menyediakan menu bersih dan beragam, air putih, tempat cuci tangan, serta mengurangi minuman manis","menjual porsi raksasa dengan harga murah","hanya menempel poster tetapi menu tidak berubah"],"Program yang baik mencakup kebersihan, ragam gizi, dan pembatasan gula."),"Pilih yang mengatasi kebersihan sekaligus pilihan makanan.")]}];
+
+/* ===== UTILITAS ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function shuffleNew(a,prev){let r=shuffle(a),n=0;while(a.length>1&&JSON.stringify(r)===prev&&n++<20)r=shuffle(a);return r}
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+
+/* ===== NAVIGASI & PROGRES ===== */
+const PAGES=[["home","🏠 Menu Utama"],["peta","🗺️ Peta"],["mA","🦷 Materi A"],["mB","🍽️ Materi B"],["mC","💪 Materi C"],["latihan","🧩 Latihan"],["uji","🏆 Uji"]];
+const STEPS=[["peta","Membuka peta pembelajaran"],["mA","Mempelajari Materi A"],["mB","Mempelajari Materi B"],["mC","Mempelajari Materi C"],["lat0","Latihan tahap 1"],["lat1","Latihan tahap 2"],["lat2","Latihan tahap 3"],["uji","Menyelesaikan uji pemahaman"]];
+const KEY="ipas6-bab1-";
+let done=store.get(KEY+"done",{}); if(typeof done!=="object"||!done)done={};
+function mark(id){done[id]=true;store.set(KEY+"done",done);progress()}
+function progress(){
+ const p=Math.round(STEPS.filter(s=>done[s[0]]).length/STEPS.length*100);
+ $("#pct").textContent=p+"%";$("#progi").style.width=p+"%";$("#progbar").setAttribute("aria-valuenow",p);
+ $("#checklist").innerHTML=STEPS.map(s=>`<div>${done[s[0]]?"✅":"⬜"} ${s[1]}</div>`).join("")+"<br>";
+ $$("[data-done]").forEach(b=>{if(done[b.dataset.done]){b.textContent="✔️ Sudah ditandai selesai";b.disabled=true}else{b.textContent="✅ Saya sudah mempelajari "+b.dataset.done.slice(1);b.disabled=false}});
+}
+function go(id){
+ if(!PAGES.some(p=>p[0]===id))id="home";
+ $$(".view").forEach(v=>v.classList.toggle("on",v.id===id));
+ $$("#nav button").forEach(b=>b.dataset.go===id?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+ const nb=$(`#nav [data-go="${id}"]`),n=$("#nav");n.scrollLeft=nb.offsetLeft-n.clientWidth/2+nb.clientWidth/2;
+ if(id==="peta")mark("peta");
+ window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* ===== KOMPONEN SOAL (dipakai latihan & uji) ===== */
+function prepare(q){ // acak opsi
+ const c=Object.assign({},q);
+ if(q.t==="pg")c.opts=shuffle(q.o); if(q.t==="bs")c.opts=q.o;
+ if(q.t==="jodoh"){c.left=shuffle(q.pairs);c.right=shuffle(q.pairs.map(p=>p[1]))}
+ return c;
+}
+function inputs(q,id,val){
+ if(q.t==="pg"||q.t==="bs")return q.opts.map(o=>`<label class="opt"><input type="radio" name="${id}" value="${esc(o)}" ${val===o?"checked":""}><span>${esc(o)}</span></label>`).join("");
+ if(q.t==="isi")return `<input type="text" name="${id}" aria-label="Jawaban isian" placeholder="Ketik jawabanmu" autocomplete="off" value="${esc(val||"")}">`;
+ return q.left.map((p,i)=>`<div class="match"><b>${esc(p[0])}</b><select name="${id}-${i}" aria-label="Pasangan untuk ${esc(p[0])}"><option value="">— pilih pasangan —</option>${q.right.map(r=>`<option ${val&&val[i]===r?"selected":""}>${esc(r)}</option>`).join("")}</select></div>`).join("");
+}
+function readAns(q,id,root){
+ if(q.t==="pg"||q.t==="bs"){const e=$(`input[name="${id}"]:checked`,root);return e?e.value:""}
+ if(q.t==="isi")return $(`input[name="${id}"]`,root).value.trim();
+ return q.left.map((_,i)=>$(`select[name="${id}-${i}"]`,root).value);
+}
+const filled=(q,a)=>q.t==="jodoh"?!!a&&a.every(Boolean):!!a;
+function correct(q,a){
+ if(!a)return false;
+ if(q.t==="isi")return q.acc.some(x=>norm(x)===norm(a));
+ if(q.t==="jodoh")return q.left.every((p,i)=>a[i]===p[1]);
+ return a===q.a;
+}
+const keyText=q=>q.t==="jodoh"?q.left.map(p=>p[0]+" → "+p[1]).join("; "):q.a;
+const ansText=(q,a)=>q.t==="jodoh"?q.left.map((p,i)=>p[0]+" → "+((a&&a[i])||"(kosong)")).join("; "):(a||"(tidak dijawab)");
+const TYPE={pg:"Pilihan ganda",bs:"Benar atau salah",isi:"Isian singkat",jodoh:"Menjodohkan"};
+
+/* ===== LATIHAN ===== */
+let L=null;
+function latMenu(){
+ L=null;
+ $("#latBox").innerHTML=`<div class="note"><b>Petunjuk:</b> pilih tahap (disarankan berurutan). Jawab satu per satu, gunakan petunjuk bila perlu, lalu tekan <b>Periksa jawaban</b>. Pembahasan muncul setelah kamu menjawab.</div><div class="grid">${LAT.map((s,i)=>`<div class="card tile" style="--c:${["#5b4bd6","#0f8a7e","#d9534f"][i]}"><h3>${s.n} ${done["lat"+i]?"✅":""}</h3><p>${s.d}</p><button class="btn" data-lat="${i}">Mulai tahap ${i+1}</button></div>`).join("")}</div><div class="row"><button class="btn alt" data-go="home">🏠 Menu utama</button></div>`;
+}
+const prevLat={};
+function latStart(i){ // urutan soal diacak setiap sesi
+ const ids=LAT[i].q.map((_,n)=>n),order=shuffleNew(ids,prevLat[i]);prevLat[i]=JSON.stringify(order);
+ L={s:i,list:order.map(n=>prepare(LAT[i].q[n])),i:0,score:0,checked:false};latShow();
+}
+function latShow(){
+ const q=L.list[L.i];L.checked=false;
+ $("#latBox").innerHTML=`<div class="card" id="latCard"><span class="pill">${LAT[L.s].n}</span> <span class="pill">Soal ${L.i+1} dari ${L.list.length}</span> <span class="pill">${TYPE[q.t]}</span><h3>${esc(q.q)}</h3>${inputs(q,"lat")}<div id="hint" class="tip" hidden>💡 ${esc(q.hint)}</div><div id="latFb" aria-live="polite"></div><div class="row"><button class="btn alt" id="bHint">💡 Petunjuk</button><button class="btn" id="bCheck">Periksa jawaban</button><button class="btn" id="bNext" hidden>${L.i+1<L.list.length?"Soal berikutnya ➜":"Lihat hasil tahap"}</button><button class="btn alt" id="bBack">↩ Daftar tahap</button></div></div>`;
+ $("#bHint").onclick=()=>$("#hint").hidden=false;$("#bBack").onclick=latMenu;
+ $("#bCheck").onclick=()=>{
+  const a=readAns(q,"lat",$("#latCard"));
+  if(!filled(q,a)){$("#latFb").innerHTML=`<p class="warn">Lengkapi jawabanmu dulu, ya.</p>`;return}
+  const ok=correct(q,a);if(ok)L.score++;L.checked=true;
+  $$("#latCard input,#latCard select").forEach(e=>e.disabled=true);$("#bCheck").hidden=true;$("#bNext").hidden=false;
+  $("#latFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"🎉 Tepat! Kerja bagus.":"🌱 Belum tepat. Kesalahan membantu kita belajar."}</b><br><b>Jawaban:</b> ${esc(keyText(q))}<br><b>Pembahasan:</b> ${esc(q.e)}</div>`;
+ };
+ $("#bNext").onclick=()=>{if(++L.i<L.list.length)latShow();else latEnd()};
+}
+function latEnd(){
+ const s=L.s,n=L.list.length,sc=L.score;mark("lat"+s);
+ const msg=sc===n?"Luar biasa! Semua jawabanmu tepat.":sc>=2?"Bagus! Baca lagi pembahasan soal yang belum tepat.":"Tetap semangat! Pelajari lagi materinya, lalu ulangi.";
+ $("#latBox").innerHTML=`<div class="card" style="text-align:center"><div class="ico">🌟</div><h3>${LAT[s].n} selesai</h3><div class="score">${sc}/${n}</div><p>${msg}</p><div class="row" style="justify-content:center"><button class="btn" data-lat="${s}">🔁 Ulangi tahap</button>${s<2?`<button class="btn" data-lat="${s+1}">Tahap berikutnya ➜</button>`:`<button class="btn" data-go="uji">Ke Uji Pemahaman ➜</button>`}<button class="btn alt" id="bList">Daftar tahap</button><button class="btn alt" data-go="m${"ABC"[s]}">📖 Baca materi</button><button class="btn alt" data-go="home">🏠 Menu utama</button></div></div>`;
+ $("#bList").onclick=latMenu;
+}
+
+/* ===== UJI PEMAHAMAN ===== */
+let U=null,prevUji="";
+function ujiIntro(){
+ U=null;
+ $("#ujiBox").innerHTML=`<div class="card"><h3>Siap menguji pemahamanmu?</h3><ul><li>20 soal acak: 8 mudah, 8 sedang, 4 sulit.</li><li>Setiap soal bernilai sama (5 poin). Soal menjodohkan benar jika semua pasangannya tepat.</li><li>Untuk isian singkat, periksa ejaanmu.</li><li>Kunci dan pembahasan muncul setelah dikumpulkan. Tidak ada batas waktu.</li><li>Jangan memuat ulang halaman saat mengerjakan, karena jawaban akan hilang.</li></ul><label for="nama"><b>Nama kamu</b> (boleh dikosongkan)</label><br><input type="text" id="nama" maxlength="50"><div class="row"><button class="btn" id="bStart">▶️ Mulai uji</button><button class="btn alt" data-go="home">🏠 Menu utama</button></div></div>`;
+ $("#bStart").onclick=()=>ujiStart($("#nama").value.trim());
+}
+function pickSet(){
+ let set=[];
+ for(const s in QUOTA)for(const l in QUOTA[s])set.push(...shuffle(BANK.filter(q=>q.s===s&&q.l===l)).slice(0,QUOTA[s][l]));
+ return set;
+}
+function ujiStart(nama){
+ let set=shuffle(pickSet());let sig=JSON.stringify(set.map(q=>q.q));
+ while(sig===prevUji){set=shuffle(set);sig=JSON.stringify(set.map(q=>q.q))}
+ prevUji=sig;
+ U={nama,list:set.map(prepare),ans:[],i:0,confirm:false};ujiShow();window.scrollTo(0,0);
+}
+function save(){U.ans[U.i]=readAns(U.list[U.i],"u",$("#ujiCard"))}
+function ujiShow(){
+ const q=U.list[U.i],N=U.list.length;
+ $("#ujiBox").innerHTML=`<div class="card" id="ujiCard"><span class="pill">Soal ${U.i+1} dari ${N}</span> <span class="lv ${q.l}">${q.l}</span> <span class="pill">${TYPE[q.t]}</span><h3>${esc(q.q)}</h3>${inputs(q,"u",U.ans[U.i])}<div class="row"><button class="btn alt" id="uPrev" ${U.i?"":"disabled"}>← Sebelumnya</button>${U.i<N-1?`<button class="btn" id="uNext">Berikutnya →</button>`:""}<button class="btn ${U.i<N-1?"alt":""}" id="uSend">📨 Kumpulkan</button></div><div id="uMsg" aria-live="polite"></div></div><div class="card"><b>Lompat ke soal</b> (✓ = sudah dijawab)<div class="row" id="uMap"></div><button class="btn alt" id="uQuit">Batalkan sesi</button> <button class="btn alt" data-go="home">🏠 Menu utama</button></div>`;
+ const map=()=>{$("#uMap").innerHTML=U.list.map((x,n)=>`<button class="btn ${n===U.i?"":"alt"}" data-n="${n}" style="min-width:58px;padding:6px">${n+1}${filled(x,U.ans[n])?" ✓":""}</button>`).join("");$$("#uMap button").forEach(b=>b.onclick=()=>{save();U.i=+b.dataset.n;U.confirm=false;ujiShow()})};
+ map();
+ const upd=()=>{save();U.confirm=false;$("#uMsg").innerHTML="";map()};
+ $("#ujiCard").addEventListener("input",upd);$("#ujiCard").addEventListener("change",upd);
+ $("#uPrev").onclick=()=>{save();U.i--;U.confirm=false;ujiShow()};
+ if($("#uNext"))$("#uNext").onclick=()=>{save();U.i++;U.confirm=false;ujiShow()};
+ $("#uSend").onclick=()=>{save();const kosong=U.list.filter((x,n)=>!filled(x,U.ans[n])).length;
+  if(!U.confirm){U.confirm=true;$("#uMsg").innerHTML=`<p class="${kosong?"warn":""}">${kosong?`Masih ada ${kosong} soal belum lengkap (akan dihitung salah).`:"Semua soal sudah dijawab."} Tekan <b>Kumpulkan</b> sekali lagi untuk yakin.</p>`;return}
+  ujiResult()};
+ $("#uQuit").onclick=ujiIntro;
+}
+function grade(list,ans){const marks=list.map((q,i)=>correct(q,ans[i]));const benar=marks.filter(Boolean).length;return{marks,benar,salah:list.length-benar,nilai:Math.round(benar/list.length*100)}}
+function ujiResult(){
+ const r=grade(U.list,U.ans);mark("uji");
+ const fb=r.nilai>=85?["🏆","Hebat! Pemahamanmu sangat baik. Coba jelaskan lagi materinya kepada temanmu."]:r.nilai>=70?["🎉","Bagus! Pelajari kembali soal yang belum tepat agar makin mantap."]:r.nilai>=50?["💪","Kamu sudah berusaha. Baca lagi materi yang masih lemah, lalu coba kembali."]:["🌱","Tidak apa-apa, belajar itu bertahap. Ulangi materi dan latihan bersama teman atau guru."];
+ const NAMA={A:"A. Cara kerja pencernaan",B:"B. Makanan sehat",C:"C. Pencernaan sehat"};
+ const per=["A","B","C"].map(s=>{const idx=U.list.map((q,i)=>q.s===s?i:-1).filter(i=>i>=0),b=idx.filter(i=>r.marks[i]).length;return`<tr><td>${NAMA[s]}</td><td>${b} dari ${idx.length}</td><td>${b/idx.length>=.7?"Sudah baik 👍":`Pelajari lagi <button class="btn alt" data-go="m${s}">Buka materi</button>`}</td></tr>`}).join("");
+ $("#ujiBox").innerHTML=`<div class="card" style="text-align:center" id="hasil"><div class="ico">${fb[0]}</div>${U.nama?`<h3>${esc(U.nama)}</h3>`:""}<div>Nilai akhir</div><div class="score" id="nilai">${r.nilai}</div><p><span class="pill">✅ Benar: <b id="nBenar">${r.benar}</b></span> <span class="pill">❌ Salah/kosong: <b id="nSalah">${r.salah}</b></span></p><p>${fb[1]}</p></div><div class="card"><h3>Hasil per subbab</h3><div class="tw"><table><tr><th>Subbab</th><th>Benar</th><th>Saran</th></tr>${per}</table></div></div><div class="row"><button class="btn" id="uAgain">🔁 Ulangi dengan soal acak</button><button class="btn alt" data-go="home">🏠 Menu utama</button></div><h3>🔑 Kunci Jawaban dan Pembahasan</h3>${U.list.map((q,i)=>`<div class="card review"><span class="lv ${q.l}">${q.l}</span> <span class="pill">Indikator ${q.k}</span><p><b>${i+1}. ${esc(q.q)}</b></p><div class="fb ${r.marks[i]?"ok":"no"}">${r.marks[i]?"✅ Benar":"❌ Belum tepat"}<br><b>Jawabanmu:</b> ${esc(ansText(q,U.ans[i]))}<br><b>Kunci:</b> ${esc(keyText(q))}<br><b>Pembahasan:</b> ${esc(q.e)}</div></div>`).join("")}<div class="row"><button class="btn" id="uAgain2">🔁 Ulangi uji</button><button class="btn alt" data-go="home">🏠 Menu utama</button></div>`;
+ const nama=U.nama;$("#uAgain").onclick=$("#uAgain2").onclick=()=>ujiStart(nama);window.scrollTo(0,0);
+}
+
+/* ===== INISIALISASI ===== */
+$("#nav").innerHTML=PAGES.map(p=>`<button data-go="${p[0]}">${p[1]}</button>`).join("");
+$("#menu").innerHTML=[["peta","🗺️","Peta Pembelajaran","Tujuan, kisi-kisi, dan peta konsep"],["mA","🦷","Materi A","Cara kerja sistem pencernaan"],["mB","🍽️","Materi B","Makanan sehat untuk tubuhku"],["mC","💪","Materi C","Pencernaan sehat, tubuh kuat"],["latihan","🧩","Latihan Terbimbing","3 tahap dengan petunjuk"],["uji","🏆","Uji Pemahaman","20 soal acak, nilai otomatis"]].map((m,i)=>`<div class="card tile no-print" style="--c:${["#5b4bd6","#ef7f45","#0f8a7e","#d9534f","#e0a100","#3b78d8"][i]}"><div class="ico">${m[1]}</div><h3>${m[2]}</h3><p>${m[3]}</p><button class="btn alt" data-go="${m[0]}">Buka</button></div>`).join("");
+$("#kisi").innerHTML=KISI.map((k,i)=>`<tr><td>${i+1}</td><td>${k[0]}</td><td>${k[1]}</td><td>${k[2]}</td></tr>`).join("");
+$("#organs").innerHTML=ORGANS.map((o,i)=>`<div class="card organ" data-o="${i}"><h3><button type="button">${i+1}. ${o[0]}</button></h3><div>${o[1]}</div></div>`).join("");
+$("#nutri").innerHTML=NUTRI.map(n=>`<div class="card tile" style="--c:${n[4]}"><div class="ico">${n[0]}</div><h3>${n[1]}</h3><p>${n[2]}</p><small><b>Sumber:</b> ${n[3]}</small></div>`).join("");
+function selectOrgan(i,scroll){$$(".organ,.org").forEach(e=>e.classList.toggle("sel",e.dataset.o===String(i)));if(scroll)$(`.organ[data-o="${i}"]`).scrollIntoView({block:"nearest"})}
+$$(".org").forEach(e=>e.addEventListener("click",()=>selectOrgan(e.dataset.o,true)));
+$$(".organ").forEach(e=>e.addEventListener("click",()=>selectOrgan(e.dataset.o,false)));
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.go)go(b.dataset.go);
+ if(b.dataset.done)mark(b.dataset.done);
+ if(b.hasAttribute("data-print"))window.print();
+ if(b.dataset.lat!==undefined)latStart(+b.dataset.lat);
+});
+$("#btnReset").onclick=function(){
+ if(this.dataset.sure){done={};store.set(KEY+"done",done);progress();latMenu();ujiIntro();delete this.dataset.sure;this.textContent="Hapus progres";$("#resetMsg").textContent="Progres sudah dihapus."}
+ else{this.dataset.sure=1;this.textContent="Ya, hapus progres";$("#resetMsg").textContent="Tekan sekali lagi untuk menghapus."}
+};
+progress();latMenu();ujiIntro();
+</script>
+</body>
+</html>
